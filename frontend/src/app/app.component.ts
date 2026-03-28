@@ -39,8 +39,11 @@ import { ToastComponent } from './features/shared/toast/toast.component';
     </main>
 
     <footer class="footer">
-      <div class="container">
-        <p>&copy; 2024 Service Booking System. All rights reserved.</p>
+      <div class="container footer-content">
+        <p>&copy; 2026 Service Booking System. All rights reserved.</p>
+        <div class="footer-contact">
+          <span>Support: <a href="mailto:aadhisaravanan47&#64;gmail.com">aadhisaravanan47&#64;gmail.com</a></span>
+        </div>
       </div>
     </footer>
   `,
@@ -96,6 +99,18 @@ import { ToastComponent } from './features/shared/toast/toast.component';
       border-top: 1px solid #e2e8f0;
       text-align: center;
       color: #64748b;
+      font-size: 0.9rem;
+    }
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .footer-contact a {
+      color: #3b82f6;
+      text-decoration: none;
+      font-weight: 500;
     }
   `]
 })

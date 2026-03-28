@@ -55,4 +55,14 @@ const disableService = async (req, res, next) => {
   }
 };
 
-module.exports = { createService, listServices, getServiceById, getMyServices, updateService, disableService };
+const enableService = async (req, res, next) => {
+  try {
+    const data = await svc.enableService(req.params.id, req.user.id);
+    return R.success(res, data, 'Service enabled');
+  } catch (err) {
+    if (err.status) return R.error(res, err.message, err.status);
+    next(err);
+  }
+};
+
+module.exports = { createService, listServices, getServiceById, getMyServices, updateService, disableService, enableService };

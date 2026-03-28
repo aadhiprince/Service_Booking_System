@@ -12,8 +12,15 @@ import { ToastService } from '../../core/services/toast.service';
   template: `
     <div class="container page-container">
       <div class="header-section anim-fade-in">
-        <h1>Welcome, {{ auth.userSignal()?.name }}!</h1>
-        <p>You are logged in as a <b>{{ auth.userSignal()?.role }}</b></p>
+        <div class="role-badge" [class]="auth.userSignal()?.role">
+          {{ auth.userSignal()?.role }}
+        </div>
+        <h1>
+          @if (auth.userSignal()?.role === 'ADMIN') { Admin Hub }
+          @else if (auth.userSignal()?.role === 'VENDOR') { Vendor Console }
+          @else { My Account }
+        </h1>
+        <p class="text-muted">Welcome back, {{ auth.userSignal()?.name }}! Here's your overview for today.</p>
       </div>
 
       <div class="grid">
@@ -67,11 +74,18 @@ import { ToastService } from '../../core/services/toast.service';
              <div class="service-list-dashboard">
                 @for (s of myServices(); track s.id) {
                    <div class="dashboard-item">
-                      <div>
+                       <div>
                         <b>{{s.title}}</b>
-                        <div class="text-sm text-muted">{{s.category_name}} • \${{s.price}}</div>
+                        <div class="text-sm text-muted">
+                          {{s.category_name}} • \${{s.price}} 
+                          @if (!s.is_active) { <span class="badge text-xs" style="background: #f1f5f9; color: #64748b; margin-left: 8px;">Archived</span> }
+                        </div>
                       </div>
-                      <button class="btn btn-outline btn-sm" (click)="disableService(s.id)">Archive</button>
+                      <button 
+                        [class]="s.is_active ? 'btn btn-outline btn-sm' : 'btn btn-success btn-sm'" 
+                        (click)="toggleServiceStatus(s)">
+                        {{ s.is_active ? 'Archive' : 'Restore' }}
+                      </button>
                    </div>
                 } @empty {
                    <p class="text-center text-muted p-4">You haven't listed any services yet.</p>
@@ -130,6 +144,21 @@ import { ToastService } from '../../core/services/toast.service';
           </div>
         </div>
       </div>
+
+      <!-- Custom Confirmation Modal -->
+      @if (modalOpen()) {
+        <div class="modal-backdrop">
+          <div class="modal-card">
+            <div class="modal-icon">⚠️</div>
+            <h2>{{ modalConfig.title }}</h2>
+            <p>{{ modalConfig.message }}</p>
+            <div class="modal-actions">
+              <button class="btn btn-outline" (click)="closeModal()">No, Keep it</button>
+              <button class="btn btn-danger" (click)="executeModalAction()">Yes, {{ modalConfig.actionLabel }}</button>
+            </div>
+          </div>
+        </div>
+      }
     </div>
   `,
   styles: [`
@@ -152,6 +181,12 @@ import { ToastService } from '../../core/services/toast.service';
     .btn-xs { font-size: 0.7rem; padding: 4px 8px; margin-right: 4px; }
     .text-sm { font-size: 0.85rem; }
     .text-xs { font-size: 0.75rem; }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    
+    .role-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
+    .role-badge.ADMIN { background: #fef2f2; color: #ef4444; border: 1px solid #fee2e2; }
+    .role-badge.VENDOR { background: #f0f9ff; color: #0ea5e9; border: 1px solid #e0f2fe; }
+    .role-badge.CUSTOMER { background: #f0fdf4; color: #22c55e; border: 1px solid #dcfce7; }
     
     @media (max-width: 1024px) { .grid { grid-template-columns: 1fr; } .full-width { grid-column: auto; } }
   `]
@@ -165,6 +200,10 @@ export class DashboardComponent {
   myServices = signal<any[]>([]);
   categories = signal<any[]>([]);
   loading = false;
+
+  // Modal State
+  modalOpen = signal(false);
+  modalConfig = { title: '', message: '', actionLabel: '', action: () => {} };
 
   newService = { title: '', categoryId: '', price: '', description: '', durationMinutes: 60 };
 
@@ -219,26 +258,61 @@ export class DashboardComponent {
   }
 
   cancelBooking(id: string) {
-    if (confirm('Are you sure you want to cancel this booking?')) {
-      this.data.cancelBooking(id).subscribe({
-        next: () => {
-          this.refresh();
-          this.toast.info('Booking cancelled.');
-        },
-        error: (err) => this.toast.error(err.error?.message || 'Failed to cancel booking.')
-      });
-    }
+    this.modalConfig = {
+      title: 'Cancel Booking?',
+      message: 'This action cannot be undone. Are you sure you want to cancel this service?',
+      actionLabel: 'Cancel it',
+      action: () => {
+        this.data.cancelBooking(id).subscribe({
+          next: () => {
+            this.refresh();
+            this.toast.info('Booking cancelled.');
+            this.closeModal();
+          },
+          error: (err) => {
+            this.toast.error(err.error?.message || 'Failed to cancel booking.');
+            this.closeModal();
+          }
+        });
+      }
+    };
+    this.modalOpen.set(true);
   }
 
-  disableService(id: string) {
-    if (confirm('Archive this service?')) {
-      this.data.disableService(id).subscribe({
-        next: () => {
-          this.loadMyServices();
-          this.toast.info('Service archived.');
-        },
-        error: (err) => this.toast.error(err.error?.message || 'Failed to archive service.')
-      });
-    }
+  toggleServiceStatus(service: any) {
+    const isArchiving = service.is_active;
+    this.modalConfig = {
+      title: isArchiving ? 'Archive Service?' : 'Restore Service?',
+      message: isArchiving 
+        ? 'This will hide the service from public view. You can restore it later if needed.' 
+        : 'This will make the service visible to customers again.',
+      actionLabel: isArchiving ? 'Archive' : 'Restore',
+      action: () => {
+        const obs = isArchiving 
+          ? this.data.disableService(service.id) 
+          : this.data.enableService(service.id);
+          
+        obs.subscribe({
+          next: () => {
+            this.loadMyServices();
+            this.toast.info(isArchiving ? 'Service archived.' : 'Service restored!');
+            this.closeModal();
+          },
+          error: (err) => {
+            this.toast.error(err.error?.message || 'Failed to update service status.');
+            this.closeModal();
+          }
+        });
+      }
+    };
+    this.modalOpen.set(true);
+  }
+
+  closeModal() {
+    this.modalOpen.set(false);
+  }
+
+  executeModalAction() {
+    this.modalConfig.action();
   }
 }

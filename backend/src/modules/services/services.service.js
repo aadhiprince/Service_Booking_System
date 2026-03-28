@@ -117,4 +117,9 @@ const disableService = async (id, vendorId) => {
   return { id, is_active: 0 };
 };
 
-module.exports = { createService, listServices, getServiceById, getMyServices, updateService, disableService };
+const enableService = async (id, vendorId) => {
+  await pool.execute('UPDATE services SET is_active = 1 WHERE id = ? AND vendor_id = ?', [id, vendorId]);
+  return { id, is_active: 1 };
+};
+
+module.exports = { createService, listServices, getServiceById, getMyServices, updateService, disableService, enableService };

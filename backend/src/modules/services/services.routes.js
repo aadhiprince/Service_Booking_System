@@ -33,4 +33,9 @@ router.patch('/:id/disable',
   authenticate, authorize('VENDOR'),
   ctrl.disableService);
 
+// PATCH /api/services/:id/enable
+router.patch('/:id/enable',
+  authenticate, authorize('VENDOR'),
+  ctrl.enableService);
+
 module.exports = router;

@@ -47,6 +47,10 @@ export class DataService {
     return this.http.patch(`${this.apiUrl}/services/${id}/disable`, {});
   }
 
+  enableService(id: string) {
+    return this.http.patch(`${this.apiUrl}/services/${id}/enable`, {});
+  }
+
   createBooking(data: any) {
     return this.http.post(`${this.apiUrl}/bookings`, data);
   }
