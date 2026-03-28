@@ -4,47 +4,41 @@ A premium, full-stack service booking platform designed to connect **Customers**
 
 ---
 
+## 🌐 Live Application
+*   **Live Demo**: [https://service-booking-system.netlify.app/](https://service-booking-system.netlify.app/)
+*   **API Service**: [https://service-booking-system-uidy.onrender.com/api](https://service-booking-system-uidy.onrender.com/api)
+
+---
+
 ## 🛠️ Tech Stack
 
 ### **Frontend**
-*   **Angular 17+** (Standalone Components)
-*   **Signals** for reactive state management
-*   **RxJS** for handled asynchronous streams
-*   **Glassmorphism** & Premium CSS animations
+*   **Angular 18**: Standardized standalone components and Signal-based reactivity.
+*   **RxJS**: Reactive streams for seamless data handling.
+*   **Custom UI**: Premium Glassmorphism styling and custom Modal/Toast systems.
 
 ### **Backend**
-*   **Node.js** & **Express**
-*   **MySQL** (Hosted on Aiven Cloud)
-*   **JWT** for secure Authentication
-*   **Raw SQL** for high-performance database interactions
+*   **Node.js & Express**: High-performance RESTful API structure.
+*   *MySQL (Aiven Cloud)**: Persistence layer with distributed cloud scaling.
+*   **Raw SQL**: Low-latency database interactions without ORM overhead.
+*   **JWT Security**: Secure Token-based Authentication & Role-Based Access Control (RBAC).
 
 ---
 
-## ✨ Key Features
+## ✨ Features
 
-### **👤 Customer Experience**
-*   **Discovery**: Seamlessly browse a categorized marketplace of services.
-*   **Effortless Booking**: Schedule services with transparent pricing and clear duration details.
-*   **Personal Dashboard**: Track past and upcoming bookings with ease.
+### **💎 Dynamic Commerce Engine**
+*   **Automated Payments**: Instant 10% platform commission calculation logic.
+*   **Universal ID System**: UUID v4 for all primary keys to ensure data integrity.
+*   **Booking Lifecycle**: Advanced status management (PENDING → ACCEPTED → COMPLETED).
+*   **Search & Filters**: Real-time service discovery by name, industry, and availability.
 
-### **💼 Vendor Suite**
-*   **Market Entry**: Quickly launch specialized services with a professional listing.
-*   **Operations Hub**: A dedicated console to manage, accept, or reject booking requests.
-*   **Lifecycle Management**: Archive or restore listings to control your public availability.
-
-### **🛡️ Admin Governance**
-*   **Centralized Hub**: Complete oversight of all vendors and platform health.
-*   **Market Moderation**: Professional tools for managing categories and vendor approvals.
-*   **Audit Trail**: Comprehensive tracking of platform transactions and user behaviors.
+### **👤 Roles & Governance**
+*   **Customers**: Browse services, book appointments, and track booking status in real-time.
+*   **Vendors**: Create services, manage incoming requests, and toggle archive/restore status.
+*   **Admins**: HQ dashboard to moderate vendors, manage categories, and audit platform activity.
 
 ---
 
-## 🔑 Access Overview
-*   **Admin Access**: Full governance over marketplace sanity.
-*   **Vendor Access**: Direct pipeline to customers and service management.
-*   **Standard Access**: The standard customer portal for booking and service discovery.
-
----
-
-## 📄 License
-© 2026 Service Booking System. Built for high-performance and premium user experiences.
+## 📄 Platform Governance
+© 2026 Service Booking System. Built with ❤️ by **Aadhiprince**.
