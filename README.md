@@ -40,5 +40,17 @@ A premium, full-stack service booking platform designed to connect **Customers**
 
 ---
 
+## Demo Credentials / Testing
+
+### Admin
+- **Email:** admin@aadhi.com  
+- **Password:** Aadhi@007  
+
+### Account Creation
+- **Vendor:** Requires admin approval after signup - can create own account
+- **Customer:** Can create account freely  
+
+> Note: For testing, you can use these accounts or sign up as a new customer/vendor.
+
 ## 📄 Platform Governance
 © 2026 Service Booking System. Built with ❤️ by **Aadhiprince**.
