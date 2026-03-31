@@ -9,7 +9,7 @@ const pool = mysql.createPool({
   
   // Aiven specific SSL configuration
   ssl: process.env.DB_SSL === 'true' ? {
-    rejectUnauthorized: false // Required for some hosted cloud DBs like Aiven
+    rejectUnauthorized: false 
   } : null,
 
   waitForConnections: true,

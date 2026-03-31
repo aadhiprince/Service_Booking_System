@@ -1,6 +1,6 @@
-import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { environment } from '../../../environments/environment';
+import { Injectable, inject } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+import { environment } from "../../../environments/environment";
 
 export interface ServiceItem {
   id: string;
@@ -12,26 +12,31 @@ export interface ServiceItem {
   vendor_id?: string;
 }
 
-@Injectable({ providedIn: 'root' })
+@Injectable({ providedIn: "root" })
 export class DataService {
   private http = inject(HttpClient);
   private apiUrl = environment.apiUrl;
 
   getServices(params: any = {}) {
-    return this.http.get<{data: {services: ServiceItem[]}}>(`${this.apiUrl}/services`, { params });
+    return this.http.get<{ data: { services: ServiceItem[] } }>(
+      `${this.apiUrl}/services`,
+      { params },
+    );
   }
 
   getServiceById(id: string) {
-    return this.http.get<{data: ServiceItem}>(`${this.apiUrl}/services/${id}`);
+    return this.http.get<{ data: ServiceItem }>(
+      `${this.apiUrl}/services/${id}`,
+    );
   }
 
   // Consistent naming to match Dashboard expectations
   getMyBookings() {
-    return this.http.get<{data: any[]}>(`${this.apiUrl}/bookings`);
+    return this.http.get<{ data: any[] }>(`${this.apiUrl}/bookings`);
   }
 
   getCategories() {
-    return this.http.get<{data: any[]}>(`${this.apiUrl}/categories`);
+    return this.http.get<{ data: any[] }>(`${this.apiUrl}/categories`);
   }
 
   createService(data: any) {
@@ -40,7 +45,7 @@ export class DataService {
 
   // Placeholder for extra functionality requested earlier
   getMyServices() {
-    return this.http.get<{data: ServiceItem[]}>(`${this.apiUrl}/services/my`);
+    return this.http.get<{ data: ServiceItem[] }>(`${this.apiUrl}/services/my`);
   }
 
   disableService(id: string) {
@@ -65,15 +70,15 @@ export class DataService {
 
   // Admin Methods
   getAdminDashboard() {
-    return this.http.get<{data: any}>(`${this.apiUrl}/admin/dashboard`);
+    return this.http.get<{ data: any }>(`${this.apiUrl}/admin/dashboard`);
   }
 
   getAdminUsers() {
-    return this.http.get<{data: any[]}>(`${this.apiUrl}/admin/users`);
+    return this.http.get<{ data: any[] }>(`${this.apiUrl}/admin/users`);
   }
 
   getAdminVendors() {
-    return this.http.get<{data: any[]}>(`${this.apiUrl}/admin/vendors`);
+    return this.http.get<{ data: any[] }>(`${this.apiUrl}/admin/vendors`);
   }
 
   approveVendor(id: string) {
@@ -84,7 +89,15 @@ export class DataService {
     return this.http.patch(`${this.apiUrl}/admin/vendors/${id}/suspend`, {});
   }
 
-  createCategory(data: { name: string, description?: string }) {
+  createCategory(data: { name: string; description?: string }) {
     return this.http.post(`${this.apiUrl}/admin/categories`, data);
+  }
+
+  askAI(query: string) {
+    return this.http.post<{data: {answer: string, data?: any[]}}>(`${this.apiUrl}/ai/ask`, { query });
+  }
+
+  getRecommendations() {
+    return this.http.get<{data: ServiceItem[]}>(`${this.apiUrl}/services/recommend`);
   }
 }

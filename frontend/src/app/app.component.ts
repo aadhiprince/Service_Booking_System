@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from './core/services/auth.service';
 import { ToastComponent } from './features/shared/toast/toast.component';
+import { AiAssistantComponent } from './shared/components/ai-assistant/ai-assistant.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, ToastComponent],
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, ToastComponent, AiAssistantComponent],
   template: `
     <app-toast />
     <nav class="navbar">
@@ -37,6 +38,10 @@ import { ToastComponent } from './features/shared/toast/toast.component';
     <main>
       <router-outlet></router-outlet>
     </main>
+
+    @if (auth.isLoggedIn()) {
+      <app-ai-assistant />
+    }
 
     <footer class="footer">
       <div class="container footer-content">

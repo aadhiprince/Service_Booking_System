@@ -14,6 +14,7 @@ const paymentRoutes  = require('./modules/payments/payments.routes');
 const reviewRoutes   = require('./modules/reviews/reviews.routes');
 const adminRoutes    = require('./modules/admin/admin.routes');
 const categoryRoutes = require('./modules/categories/categories.routes');
+const aiRoutes       = require('./modules/ai/ai.routes');
 
 const app = express();
 
@@ -41,6 +42,7 @@ app.use('/api/payments',   paymentRoutes);
 app.use('/api/reviews',    reviewRoutes);
 app.use('/api/admin',      adminRoutes);
 app.use('/api/categories', categoryRoutes);
+app.use('/api/ai',         aiRoutes);
 
 // ── 404 ────────────────────────────────────────────────────
 app.use((_req, res) =>
